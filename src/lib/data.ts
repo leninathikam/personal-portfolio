@@ -11,8 +11,8 @@ export const siteConfig = {
 };
 
 export const navLinks = [
-  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
@@ -32,7 +32,8 @@ export interface Project {
   metrics: string[];
   role: string;
   stack: string[];
-  github: string;
+  source?: string;
+  resources: { title: string; format: string; url: string }[];
   demo?: string;
   videoUrl?: string;
   featured: boolean;
@@ -62,7 +63,10 @@ export const projects: Project[] = [
     metrics: ["Live in production", "Real-time inference", "RAG + tool calling"],
     role: "Solo project",
     stack: ["Python", "LangChain", "ChromaDB", "Hugging Face", "RAG", "Tool Calling"],
-    github: "https://github.com/leninathikam",
+    source: "https://huggingface.co/spaces/Leningoud/digital-twin/tree/main",
+    resources: [
+      { title: "Twin implementation", format: "Python", url: "https://huggingface.co/spaces/Leningoud/digital-twin/blob/main/app.py" },
+    ],
     demo: "https://huggingface.co/spaces/Leningoud/digital-twin",
     featured: true,
   },
@@ -88,8 +92,12 @@ export const projects: Project[] = [
     metrics: ["7 specialized agents", "Evaluator-optimizer QA loop", "Fully autonomous pipeline"],
     role: "Solo project",
     stack: ["Python", "CrewAI", "LangChain", "OpenAI API"],
-    github:
-      "https://github.com/leninathikam/AI-Powered-Agentic-Workflow-for-Project-Management",
+    source: "https://github.com/leninathikam/AI-Powered-Agentic-Workflow-for-Project-Management",
+    resources: [
+      { title: "Project overview", format: "Guide", url: "https://github.com/leninathikam/AI-Powered-Agentic-Workflow-for-Project-Management/blob/00ec11f7e1291a6440e16695a9dbcfe6ae6568d3/docs/project_overview.md" },
+      { title: "Phase one summary", format: "Guide", url: "https://github.com/leninathikam/AI-Powered-Agentic-Workflow-for-Project-Management/blob/00ec11f7e1291a6440e16695a9dbcfe6ae6568d3/docs/phase_1/README.md" },
+      { title: "Phase two summary", format: "Guide", url: "https://github.com/leninathikam/AI-Powered-Agentic-Workflow-for-Project-Management/blob/00ec11f7e1291a6440e16695a9dbcfe6ae6568d3/docs/phase_2/README.md" },
+    ],
     featured: true,
   },
   {
@@ -115,8 +123,11 @@ export const projects: Project[] = [
     metrics: ["15+ game records indexed", "12-module RAG library", "Swappable vector DB / embeddings"],
     role: "Solo project",
     stack: ["Python", "RAG", "Vector DB", "LangChain"],
-    github:
-      "https://github.com/leninathikam/UdaPlay---An-AI-Research-Agent-for-the-Video-Game-Industry",
+    source: "https://github.com/leninathikam/UdaPlay---An-AI-Research-Agent-for-the-Video-Game-Industry",
+    resources: [
+      { title: "Build the retrieval index", format: "Notebook", url: "https://github.com/leninathikam/UdaPlay---An-AI-Research-Agent-for-the-Video-Game-Industry/blob/54397c61e4d0a6ebd20b42a49d3f5f4552f3d902/Udaplay_01_starter_project.ipynb" },
+      { title: "Agent, evaluation and search", format: "Notebook", url: "https://github.com/leninathikam/UdaPlay---An-AI-Research-Agent-for-the-Video-Game-Industry/blob/54397c61e4d0a6ebd20b42a49d3f5f4552f3d902/Udaplay_02_starter_project.ipynb" },
+    ],
     featured: true,
   },
   {
@@ -141,8 +152,10 @@ export const projects: Project[] = [
     metrics: ["87% accuracy", "10K+ comments analyzed", "Real-time in-browser predictions"],
     role: "Solo project",
     stack: ["Python", "scikit-learn", "Chrome Extension", "NLP"],
-    github:
-      "https://github.com/leninathikam/youtube_comment_analysis_chrome_plugin",
+    source: "https://github.com/leninathikam/youtube_comment_analysis_chrome_plugin",
+    resources: [
+      { title: "Test set confusion matrix", format: "Figure", url: "https://github.com/leninathikam/youtube_comment_analysis_chrome_plugin/blob/aef323a25224a709399c0e6e8f3786aec8d823cd/confusion_matrix_Test%20Data.png" },
+    ],
     featured: true,
   },
   {
@@ -167,8 +180,11 @@ export const projects: Project[] = [
     metrics: ["3-agent orchestration", "Real-time inventory tracking", "Automated quote-to-fulfillment"],
     role: "Solo project",
     stack: ["Python", "Agentic AI", "SQLite", "Multi-Agent Systems"],
-    github:
-      "https://github.com/leninathikam/The-Beaver-s-Choice-Paper-Company-Sales-Team-",
+    source: "https://github.com/leninathikam/The-Beaver-s-Choice-Paper-Company-Sales-Team-",
+    resources: [
+      { title: "Order workflow diagram", format: "Diagram", url: "https://github.com/leninathikam/The-Beaver-s-Choice-Paper-Company-Sales-Team-/blob/d07e2d74cc4fb662216edf0135fa0be451916b96/workflow_diagram.png" },
+      { title: "Sample quote requests", format: "Dataset", url: "https://github.com/leninathikam/The-Beaver-s-Choice-Paper-Company-Sales-Team-/blob/d07e2d74cc4fb662216edf0135fa0be451916b96/data/input/quote_requests_sample.csv" },
+    ],
     featured: false,
   },
   {
@@ -193,8 +209,12 @@ export const projects: Project[] = [
     metrics: ["+22% recommendation precision", "pytest test suite", "Deployable Streamlit app"],
     role: "Solo project",
     stack: ["Python", "Streamlit", "Hybrid Filtering", "pytest"],
-    github:
-      "https://github.com/leninathikam/spotify-hybrid-recommender-system",
+    source: "https://github.com/leninathikam/spotify-hybrid-recommender-system",
+    resources: [
+      { title: "Explore the Spotify dataset", format: "Notebook", url: "https://github.com/leninathikam/spotify-hybrid-recommender-system/blob/8931f7b492fc93eec9518c10bb6b42c3a92f21f1/notebooks/EDA_Spotify_Dataset.ipynb" },
+      { title: "Collaborative filtering", format: "Notebook", url: "https://github.com/leninathikam/spotify-hybrid-recommender-system/blob/8931f7b492fc93eec9518c10bb6b42c3a92f21f1/notebooks/Spotify_Collaborative_Filtering.ipynb" },
+      { title: "Content-based filtering", format: "Notebook", url: "https://github.com/leninathikam/spotify-hybrid-recommender-system/blob/8931f7b492fc93eec9518c10bb6b42c3a92f21f1/notebooks/Spotify_Content_Based_Filtering.ipynb" },
+    ],
     featured: false,
   },
   {
@@ -220,7 +240,12 @@ export const projects: Project[] = [
     metrics: ["-15% prediction RMSE", "-25% inference latency", "MLflow-tracked experiments"],
     role: "Solo project",
     stack: ["Python", "LightGBM", "Random Forest", "Stacking"],
-    github: "https://github.com/leninathikam/swiggy-delivery-time-prediction",
+    source: "https://github.com/leninathikam/swiggy-delivery-time-prediction",
+    resources: [
+      { title: "Explore delivery times", format: "Notebook", url: "https://github.com/leninathikam/swiggy-delivery-time-prediction/blob/ac569a6910cba00cb0249ab99ed363fc3ab613df/notebooks/Food_Delivery_EDA.ipynb" },
+      { title: "Compare prediction models", format: "Notebook", url: "https://github.com/leninathikam/swiggy-delivery-time-prediction/blob/ac569a6910cba00cb0249ab99ed363fc3ab613df/notebooks/Food%20Delivery%20Model%20Selection.ipynb" },
+      { title: "Final estimator", format: "Notebook", url: "https://github.com/leninathikam/swiggy-delivery-time-prediction/blob/ac569a6910cba00cb0249ab99ed363fc3ab613df/notebooks/Food%20Delivery%20Final%20Estimator.ipynb" },
+    ],
     featured: false,
   },
   {
@@ -244,7 +269,7 @@ export const projects: Project[] = [
     metrics: ["Fully automated pipeline", "Reduced reporting turnaround", "Reproducible by design"],
     role: "Solo project",
     stack: ["Python", "SQL", "ETL", "Automation"],
-    github: "https://github.com/leninathikam/etl-pipeline-automation",
+    resources: [],
     featured: false,
   },
 ];

@@ -16,7 +16,7 @@ export default function SectionHeading({ title, subtitle }: SectionHeadingProps)
       transition={{ duration: 0.5 }}
       className="mb-12"
     >
-      <h2 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
+      <h2 className="folio-heading text-text-primary">
         {title}
       </h2>
       {subtitle && (
