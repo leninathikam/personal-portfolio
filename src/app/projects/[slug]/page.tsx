@@ -64,13 +64,15 @@ export default async function CaseStudy({ params }: PageProps) {
           <section id="documents">
             <h2>Project files</h2>
             <ul className="mt-4 divide-y divide-border border-y border-border">
+              {project.resources.map((file) =>
+                <li key={file.url} className="flex items-center gap-3"><a className="file-row flex-1" href={file.url}>
+                  <FileText size={17} /><span>{file.title}</span><small>{file.format}</small><ArrowUpRight size={15} />
+                </a>
+                  {file.format === "PDF" && <a className="folio-button print:hidden" href={file.url} download aria-label={`Download ${project.title} report as PDF`}><Download size={15} /> PDF</a>}
+                </li>)}
               <li><a href={`/projects/${slug}/brief.md`} download={`${slug}-brief.md`} className="file-row">
                 <FileText size={17} /><span>Download project brief</span><small>Markdown</small><Download size={15} />
               </a></li>
-              {project.resources.map((file) =>
-                <li key={file.url}><a className="file-row" href={file.url}>
-                  <FileText size={17} /><span>{file.title}</span><small>{file.format}</small><ArrowUpRight size={15} />
-                </a></li>)}
             </ul>
             <div className="mt-5 flex flex-wrap gap-3 print:hidden">
               {project.source && <a className="folio-button" href={project.source}>View source <ArrowUpRight size={15} /></a>}

@@ -11,7 +11,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const project = projects.find((item) => item.slug === slug);
   if (!project) return new Response(null, { status: 404 });
 
-  const links = project.resources.map((file) => `- [${file.title}](${file.url}) (${file.format})`);
+  const links = project.resources.map((file) => {
+    const url = new URL(file.url, "https://leningoud.netlify.app");
+    return `- [${file.title}](${url}) (${file.format})`;
+  });
   if (project.source) links.push(`- [Source code](${project.source})`);
   if (project.demo) links.push(`- [Live demo](${project.demo})`);
   if (project.videoUrl) links.push(`- [Video walkthrough](${project.videoUrl})`);
