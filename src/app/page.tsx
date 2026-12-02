@@ -14,23 +14,23 @@ export default function Home() {
   return (
     <ThemeProvider>
       <a
-        href="#about"
+        href="#main-content"
         className="fixed left-4 top-4 z-[100] -translate-y-20 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-transform focus:translate-y-0"
       >
         Skip to main content
       </a>
 
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <div className="mx-auto max-w-6xl px-6">
           <hr className="border-border" />
         </div>
-        <About />
+        <Projects />
         <div className="mx-auto max-w-6xl px-6">
           <hr className="border-border" />
         </div>
-        <Projects />
+        <About />
         <div className="mx-auto max-w-6xl px-6">
           <hr className="border-border" />
         </div>

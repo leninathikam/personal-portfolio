@@ -1,162 +1,53 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowDown, Mail, MapPin, BadgeCheck } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
+import { projects, siteConfig } from "@/lib/data";
 import { GitHubIcon, LinkedInIcon } from "./icons";
-import { siteConfig } from "@/lib/data";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: 0.1 + i * 0.1, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
 
 export default function Hero() {
+  const twin = projects.find((project) => project.slug === "ai-digital-twin")!;
+
   return (
-    <section className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-6">
-      {/* Subtle grid background */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--color-text-primary) 1px, transparent 1px), linear-gradient(90deg, var(--color-text-primary) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,var(--color-background)_70%)]" />
+    <section id="home" className="hero-shell px-6">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20 lg:py-20">
+        <div>
+          <p className="folio-label flex items-center gap-2 text-text-secondary">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" /> Open to work
+          </p>
+          <h1 className="hero-name mt-6">Lenin Goud<br /><em>Athikam.</em></h1>
+          <p className="mt-6 text-xl font-semibold tracking-tight sm:text-2xl">{siteConfig.title}</p>
+          <p className="mt-3 max-w-lg leading-relaxed text-text-secondary">
+            I build research agents, recommendation systems, and the data pipelines behind them.
+            I hold an MS in Data Science from Michigan Tech.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a className="folio-button primary" href="#projects">Explore projects <ArrowDown size={16} /></a>
+            <a className="folio-button" href={siteConfig.resumeUrl} download>Résumé <Download size={15} /></a>
+          </div>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-text-secondary">
+            <a className="folio-inline" href={siteConfig.github}><GitHubIcon width={15} height={15} /> GitHub</a>
+            <a className="folio-inline" href={siteConfig.linkedin}><LinkedInIcon width={15} height={15} /> LinkedIn</a>
+            <a className="folio-inline" href={`mailto:${siteConfig.email}`}><Mail size={15} /> Email</a>
+          </div>
+        </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-3xl">
-        <motion.p
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="mb-4 text-sm font-medium tracking-wide text-accent"
-        >
-          MS in Data Science &middot; Michigan Technological University
-        </motion.p>
-
-        <motion.h1
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-4xl font-bold leading-[1.1] tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
-        >
-          I build intelligent systems
-          <br />
-          <span className="text-text-secondary">
-            that turn data into decisions.
-          </span>
-        </motion.h1>
-
-        <motion.p
-          custom={2}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg"
-        >
-          Recent MS graduate specializing in LLM agents, RAG pipelines, and
-          production machine learning. Seeking full-time roles in Data Science,
-          ML Engineering, and AI Engineering.
-        </motion.p>
-
-        <motion.div
-          custom={2.5}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-tertiary"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin size={13} />
-            {siteConfig.location}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <BadgeCheck size={13} />
-            Open to relocate
-          </span>
-        </motion.div>
-
-        <motion.div
-          custom={3}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="mt-8 flex flex-wrap items-center gap-3"
-        >
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-          >
-            View Projects
-            <ArrowDown size={14} />
-          </a>
-          <a
-            href={siteConfig.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-border-hover hover:bg-surface"
-          >
-            Download Resume
-          </a>
-        </motion.div>
-
-        <motion.div
-          custom={4}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="mt-10 flex items-center gap-5"
-        >
-          <a
-            href={siteConfig.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-text-tertiary transition-colors hover:text-text-primary"
-          >
-            <GitHubIcon width={18} height={18} />
-          </a>
-          <a
-            href={siteConfig.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-text-tertiary transition-colors hover:text-text-primary"
-          >
-            <LinkedInIcon width={18} height={18} />
-          </a>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            aria-label="Email"
-            className="text-text-tertiary transition-colors hover:text-text-primary"
-          >
-            <Mail size={18} />
-          </a>
-          <span className="ml-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
-            Open to Work
-          </span>
-        </motion.div>
+        <Link href={`/projects/${twin.slug}`} className="twin-cover group" aria-label={`Read the case study for ${twin.title}`}>
+          <div className="twin-illustration">
+            <span className="folio-label absolute top-5 left-5 z-10">Featured project</span>
+            <Image src="/digital-twin.webp" alt="" width={580} height={774} priority />
+            <span className="twin-crosshair" aria-hidden="true">+</span>
+          </div>
+          <div className="flex items-center justify-between gap-4 px-5 py-4">
+            <div><p className="folio-label text-text-secondary">{twin.category}</p><h2 className="mt-1 text-xl font-semibold">AI-powered digital twin</h2></div>
+            <ArrowUpRight size={22} className="text-accent transition-transform group-hover:-translate-y-1" />
+          </div>
+        </Link>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        >
-          <ArrowDown size={16} className="text-text-tertiary" />
-        </motion.div>
-      </motion.div>
+      <div className="hero-facts mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 border-t border-border py-4">
+        <span>{siteConfig.location}</span>
+        <span>MS · Michigan Technological University</span>
+        <a className="folio-inline" href="#projects">{projects.length} project case studies <ArrowDown size={12} /></a>
+      </div>
     </section>
   );
 }

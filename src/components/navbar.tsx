@@ -64,8 +64,8 @@ export default function Navbar() {
         aria-label="Main navigation"
       >
         <a
-          href="#"
-          className="relative flex h-9 w-9 items-center"
+          href="#home"
+          className="relative flex h-9 shrink-0 items-center gap-3"
           aria-label={`${siteConfig.name} — Home`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -82,11 +82,12 @@ export default function Navbar() {
             alt=""
             width={36}
             height={36}
-            className="brand-logo-dark absolute inset-0 h-9 w-9 object-contain"
+            className="brand-logo-dark h-9 w-9 object-contain"
           />
+          <span className="font-semibold tracking-tight">Lenin Athikam</span>
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -119,7 +120,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile: theme toggle + hamburger */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             onClick={toggleTheme}
             className="rounded-lg p-2 text-text-secondary transition-colors hover:text-text-primary"
@@ -145,7 +146,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="border-b border-border bg-background/95 backdrop-blur-xl md:hidden"
+            className="border-b border-border bg-background/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {navLinks.map((link) => (

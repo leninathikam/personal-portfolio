@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Lenin Goud Athikam" }],
   creator: "Lenin Goud Athikam",
+  alternates: { canonical: "/" },
   metadataBase: new URL("https://leningoud.netlify.app"),
   openGraph: {
     type: "website",
@@ -156,7 +157,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://api.github.com" />
         <link rel="dns-prefetch" href="https://api.github.com" />
-        <link rel="canonical" href="https://leningoud.netlify.app" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
