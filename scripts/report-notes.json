@@ -1,0 +1,188 @@
+{
+  "foresight-ai": {
+    "question": "What does a repair cost if it runs past the end of the shift?",
+    "stages": [
+      "Seeded motor scenario",
+      "Simulate interventions",
+      "Compare policy costs"
+    ],
+    "designTitle": "Following downtime across shifts",
+    "design": "The simulated shift ends at 360 minutes. A bearing replacement started late in a shift can continue past that boundary. The evaluation compares costs incurred before shift end with costs that include the remaining downtime. That choice matters when one policy intervenes early and another waits for an alarm.",
+    "evidenceTitle": "Overload scenario · mean continuous cost",
+    "evidence": "The active planner saved $265.50 per simulated episode relative to the original deterministic planner. The alarm rule still cost $375 less than the active planner. A gain against one baseline does not establish that a planner is cheapest across policies or faults.",
+    "measures": [
+      [
+        "Alarm rule",
+        "$1,540.50"
+      ],
+      [
+        "Active planner",
+        "$1,915.50"
+      ],
+      [
+        "Original planner",
+        "$2,181.00"
+      ]
+    ]
+  },
+  "researchflow-ai": {
+    "question": "When does a passage provide enough evidence to answer?",
+    "stages": [
+      "Index paper chunks",
+      "Fuse search rankings",
+      "Grade and answer"
+    ],
+    "designTitle": "Combining two kinds of search",
+    "design": "Exact titles favor lexical matching. A question about a method may use different words from the paper. Reciprocal rank fusion combines positions in the keyword and vector result lists so their raw scores need not share a scale.",
+    "evidenceTitle": "Checking the retrieval decision",
+    "evidence": "The node tests cover relevant and irrelevant passages and a successful query rewrite. API tests check returned sources, reasoning steps, and service errors. They verify control flow and response structure. Measuring factual accuracy would also require labeled research questions."
+  },
+  "tastepilot-ai": {
+    "question": "Can a group plan improve the worst-served member’s options?",
+    "stages": [
+      "Resolve taste profiles",
+      "Score a shared pool",
+      "Rank by minimum fit"
+    ],
+    "designTitle": "Comparing the same places",
+    "design": "Averages can hide a poor choice for one traveler. TastePilot applies practical constraints, then scores the same candidates for each member. Ranking by the lowest member score favors a venue that the whole group can use. Missing venue evidence stays provisional.",
+    "evidenceTitle": "What the synthetic scenarios show",
+    "evidence": "All 15 scenarios produced their expected outcomes. Of 14 completed plans, 12 had nonempty itineraries. Two scenarios strictly improved minimum coverage over mean ranking. These results use fixtures and measure the ranking algorithm independently of live place discovery.",
+    "measures": [
+      [
+        "Scenarios",
+        "15"
+      ],
+      [
+        "Nonempty itineraries",
+        "12"
+      ],
+      [
+        "Strict improvements",
+        "2"
+      ]
+    ]
+  },
+  "airsketch": {
+    "question": "How can a presenter lift the pen without losing the drawing?",
+    "stages": [
+      "Track hand landmarks",
+      "Maintain an ink layer",
+      "Export lecture notes"
+    ],
+    "designTitle": "Separating tracking from the drawing",
+    "design": "A local webcam worker uses distances between hand landmarks to recognize a pinch. Closing the pinch begins a stroke. Releasing it lifts the pen. Existing ink must survive both release and temporary tracking loss. A separate microphone control starts lecture transcription.",
+    "evidenceTitle": "What the regression cases cover",
+    "evidence": "The gesture tests check continuous strokes, pen lift, undo, and ink persistence after tracking loss. Recording tests check duplicate retries and late audio clips after a lecture closes. Webcam frames stay on the laptop. Optional cloud services process audio and transcripts, with a local extractive summary available if cloud notes fail."
+  },
+  "ai-digital-twin": {
+    "question": "When should a portfolio assistant involve its owner?",
+    "stages": [
+      "Background material",
+      "Retrieve context",
+      "Answer or notify"
+    ],
+    "designTitle": "Keeping a person in the loop",
+    "design": "The assistant searches stored background material before composing an answer. Questions that expose a gap in that material are useful feedback. The application defines a notification tool so the owner can follow up alongside the ordinary answer path.",
+    "evidenceTitle": "A walkthrough to try",
+    "evidence": "Ask about a project described in the portfolio and compare the response with its case study. Then ask for an undocumented detail and observe how the assistant handles the gap. The linked implementation shows the ChromaDB setup and the tool definition. This walkthrough demonstrates behavior without assigning an accuracy score."
+  },
+  "agentic-workflow": {
+    "question": "How does an email-router specification become an engineering plan?",
+    "stages": [
+      "Email-router brief",
+      "Route planning tasks",
+      "Assemble the plan"
+    ],
+    "designTitle": "Giving each output an owner",
+    "design": "The example input describes an email router. An action planner splits the work into stages, a router assigns each stage to a specialist, and an evaluation step can request a revision. This keeps a user story, a feature description, and an engineering task distinct in the final plan.",
+    "evidenceTitle": "Tracing one example",
+    "evidence": "The phase-two guide identifies the input specification, CLI entry point, workflow module, and saved output. Follow one requirement through those files to check whether the resulting engineering task preserves its intent. The saved run documents the workflow on one specification."
+  },
+  "udaplay": {
+    "question": "What happens when the game catalog cannot support an answer?",
+    "stages": [
+      "Search game records",
+      "Judge the evidence",
+      "Answer or search online"
+    ],
+    "designTitle": "Making fallback a decision",
+    "design": "The first notebook builds the retrieval index. The second places it inside an agent that evaluates the retrieved records. Sufficient evidence can support a direct answer. Weak evidence can trigger a Tavily search and add a new source to the response.",
+    "evidenceTitle": "Reading the notebooks together",
+    "evidence": "Start with a title represented in the game catalog and inspect its retrieved records. Then follow the branch for a question whose answer is missing from those records. This separates a retrieval miss from a generation error and makes the reason for a web lookup visible."
+  },
+  "youtube-sentiment": {
+    "question": "Which classes account for the most classification errors?",
+    "stages": [
+      "Collect comments",
+      "Classify comment text",
+      "Display sentiment"
+    ],
+    "designTitle": "Reading the held-out confusion matrix",
+    "design": "Rows are actual labels and columns are predictions. The three diagonal cells sum to 6,381 correct predictions in 7,359 examples, or 86.7% accuracy. The figure uses numeric class labels, which are retained below.",
+    "evidenceTitle": "Where the classifier struggles",
+    "evidence": "Class 2 accounts for 515 errors. Of these, 253 predictions fall in class 0 and 262 in class 1. Class 1 has just 100 errors among 2,587 examples. Inspecting the two class-2 error groups would reveal more about the classifier’s weaknesses than the overall accuracy alone.",
+    "measures": [
+      [
+        "Class 0 correct",
+        "1,308 / 1,671"
+      ],
+      [
+        "Class 1 correct",
+        "2,487 / 2,587"
+      ],
+      [
+        "Class 2 correct",
+        "2,586 / 3,101"
+      ]
+    ]
+  },
+  "multi-agent-inventory": {
+    "question": "Can a quoted order actually be filled?",
+    "stages": [
+      "Customer request",
+      "Check stock and price",
+      "Record fulfillment"
+    ],
+    "designTitle": "Grounding a quote in inventory",
+    "design": "The sample requests express quantities, paper types, and delivery needs in free text. The inventory agent maps item names to the SQLite catalog and checks stock. The quoting agent prices quantities with bulk discounts. The sales step records the resulting transaction.",
+    "evidenceTitle": "Following a request through the desk",
+    "evidence": "The sample CSV begins with a ceremony order that includes 200 sheets of A4 glossy paper. Trace that line through catalog matching, stock lookup, and quote generation. The workflow diagram shows where the sales agent takes over. The repository describes a batch run that writes a results CSV."
+  },
+  "spotify-recommender": {
+    "question": "How do you recommend a track with no listening history?",
+    "stages": [
+      "Select a catalog track",
+      "Blend available signals",
+      "Rank similar tracks"
+    ],
+    "designTitle": "Keeping a content-only path",
+    "design": "Catalog metadata and audio features supply a similarity signal for tracks absent from the listening-history matrix. When both signals exist, the application normalizes and blends them. The Streamlit diversity slider changes their relative weight.",
+    "evidenceTitle": "Comparing the branches",
+    "evidence": "The two filtering notebooks isolate the listening-history and content models. Compare a track present in both data sources at two slider settings, then inspect a catalog-only track. The first example exercises hybrid ranking. The second shows why the content-only path matters."
+  },
+  "swiggy-prediction": {
+    "question": "How does a model experiment become a delivery-time prediction?",
+    "stages": [
+      "Raw order data",
+      "Train and register",
+      "Serve ETA in minutes"
+    ],
+    "designTitle": "Connecting experiments to serving",
+    "design": "The notebooks separate cleaning, missing-data experiments, model selection, and tuning. DVC sequences the training stages and MLflow registers the model. A FastAPI endpoint loads the production-stage model and processes raw order attributes.",
+    "evidenceTitle": "Following a model through the pipeline",
+    "evidence": "The model-selection notebook documents the comparison stage and the final-estimator notebook records the chosen estimator. The repository describes promotion to the model registry and the prediction endpoint. A reviewer can trace which decision is made during training and which transformations also run for a new order."
+  },
+  "etl-pipeline": {
+    "question": "How can repeated reporting runs use a consistent dataset?",
+    "stages": [
+      "Extract on schedule",
+      "Validate and transform",
+      "Load and report"
+    ],
+    "designTitle": "Making schema checks visible",
+    "design": "The project profile identifies schema drift as a failure condition. Consider an upstream feed renaming a field used in a report. The validation step gives the pipeline a place to surface that mismatch before transformed records reach a reporting table.",
+    "evidenceTitle": "Documented scope",
+    "evidence": "The public profile describes batch extraction, validation, transformation, and loading. The portfolio lists Python and SQL as the tools. No public dataset or run log accompanies this project, so the report records the process without assigning throughput or time-saving figures."
+  }
+}

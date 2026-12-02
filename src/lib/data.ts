@@ -39,7 +39,86 @@ export interface Project {
   featured: boolean;
 }
 
-export const projects: Project[] = [
+const caseStudies: Project[] = [
+  {
+    title: "Foresight AI",
+    slug: "foresight-ai",
+    category: "Simulation & ML",
+    summary: "A motor digital twin for comparing maintenance decisions under changing load, faults, and downtime costs.",
+    problem: "A maintenance policy can look inexpensive if a repair starts near the end of a shift and its remaining downtime disappears from the bill.",
+    solution: "The simulator runs competing policies against the same seeded motor scenarios. It records repair actions, downtime, and costs under both shift-limited and continuous accounting.",
+    results: "The published comparison covers 400 simulated episodes. In overload scenarios the active planner cost less than the original deterministic planner, while the alarm rule had the lowest continuous cost of the three.",
+    architecture: ["Simulate motor telemetry under a seeded operating scenario","Estimate risk and compare candidate interventions","Apply a maintenance decision to the simulated motor","Score cost within the shift and across its boundary"],
+    metrics: ["400 simulated episodes","5 policies","4 scenarios"],
+    role: "AI engineering & system architecture",
+    stack: ["Python","Digital Twins","Simulation","FastAPI"],
+    source: "https://github.com/leninathikam/Foresight-AI",
+    resources: [
+      { title: "Maintenance policy comparison", format: "Evaluation", url: "https://github.com/leninathikam/Foresight-AI/blob/73a9741e76ee0b474e44c3dc46da44256af3511f/artifacts/elite_upgrade/FAIR_BASELINE_REEVALUATION.md" },
+      { title: "Evaluation data", format: "JSON", url: "https://github.com/leninathikam/Foresight-AI/blob/73a9741e76ee0b474e44c3dc46da44256af3511f/artifacts/elite_upgrade/fair_baseline_reevaluation.json" },
+      { title: "Simulation model", format: "Guide", url: "https://github.com/leninathikam/Foresight-AI/blob/73a9741e76ee0b474e44c3dc46da44256af3511f/docs/simulation-model.md" },
+    ],
+    featured: true,
+  },
+  {
+    title: "ResearchFlow AI",
+    slug: "researchflow-ai",
+    category: "LLM Agents",
+    summary: "A research assistant that searches arXiv papers and checks whether retrieved passages support an answer.",
+    problem: "Exact paper titles favor keyword search. A research question phrased in different words can need semantic retrieval, and either method can return passages that miss the question.",
+    solution: "ResearchFlow indexes paper text in OpenSearch and combines BM25 and embedding ranks using reciprocal rank fusion. An optional LangGraph workflow checks relevance and can rewrite a weak query.",
+    results: "The API exposes sources and reasoning steps. The repository includes separate tests for query rewriting, source delivery, search modes, and service errors.",
+    architecture: ["Fetch arXiv papers and parse their text into chunks","Index text and embeddings in OpenSearch","Fuse keyword and semantic search rankings","Grade passages, rewrite when needed, and compose an answer"],
+    metrics: ["Hybrid retrieval","Source-linked answers"],
+    role: "Research application",
+    stack: ["Python","FastAPI","OpenSearch","LangGraph","Ollama"],
+    source: "https://github.com/leninathikam/researchflow-ai",
+    resources: [
+      { title: "Retrieval and ingestion guide", format: "Guide", url: "https://github.com/leninathikam/researchflow-ai/blob/3c0a1b58e80d0e1d2614d3124accfca169241346/README.md" },
+      { title: "Relevance and rewrite tests", format: "Tests", url: "https://github.com/leninathikam/researchflow-ai/blob/3c0a1b58e80d0e1d2614d3124accfca169241346/tests/unit/services/agents/test_nodes.py" },
+      { title: "Answer API tests", format: "Tests", url: "https://github.com/leninathikam/researchflow-ai/blob/3c0a1b58e80d0e1d2614d3124accfca169241346/tests/api/routers/test_agentic_ask.py" },
+    ],
+    featured: true,
+  },
+  {
+    title: "TastePilot AI",
+    slug: "tastepilot-ai",
+    category: "Recommendation Systems",
+    summary: "A group outing planner that ranks feasible places by how well they serve the least-satisfied member.",
+    problem: "The venue with the highest average score can be a poor fit for one traveler. Comparing choices is also difficult if each traveler gets a different candidate list.",
+    solution: "TastePilot resolves cultural favorites through Qloo, checks practical constraints, then scores a shared pool for each group member. The max-min rule selects a compromise and exposes the trade-off.",
+    results: "The published synthetic suite records 15 expected outcomes in 15 scenarios. Two cases improved the minimum coverage over mean ranking. The suite used no live Qloo or model calls.",
+    architecture: ["Resolve each traveler’s favorites to cultural entity IDs","Discover places and apply practical constraints","Score the same candidates for each member","Compare the weakest member score and explain the compromise"],
+    metrics: ["15 synthetic scenarios","Max-min ranking"],
+    role: "Recommendation application",
+    stack: ["Python","FastAPI","Qloo","Next.js","Pydantic"],
+    source: "https://github.com/leninathikam/tastepilot-ai",
+    resources: [
+      { title: "Group evaluation results", format: "JSON", url: "https://github.com/leninathikam/tastepilot-ai/blob/2d0ca0f0eeb3d37592bbeb6c6b5fb7f63ac797fd/evaluation/results/group_aggregate.json" },
+      { title: "Fairness walkthrough", format: "Guide", url: "https://github.com/leninathikam/tastepilot-ai/blob/2d0ca0f0eeb3d37592bbeb6c6b5fb7f63ac797fd/docs/FAIRNESS_DEMO.md" },
+      { title: "Group compromise screen", format: "Figure", url: "https://github.com/leninathikam/tastepilot-ai/blob/2d0ca0f0eeb3d37592bbeb6c6b5fb7f63ac797fd/docs/screenshots/03-compromise.png" },
+    ],
+    featured: true,
+  },
+  {
+    title: "AirSketch",
+    slug: "airsketch",
+    category: "Computer Vision",
+    summary: "A lecture whiteboard that turns hand movements into persistent ink and optionally turns spoken explanations into study notes.",
+    problem: "A lecture recording captures speech, but a student reviewing a drawing often needs the explanation that went with it. A gesture interface must also distinguish lifting the pen from clearing the board.",
+    solution: "MediaPipe supplies hand landmarks to a local webcam worker. Geometric rules interpret a pinch as a pen stroke. A separate browser microphone control starts transcription for a lecture session.",
+    results: "The presenter can draw, lift the pen, and export study notes. Regression cases exercise tracking loss, pen release, undo, duplicate audio retries, and session isolation.",
+    architecture: ["Track hand landmarks in the local webcam worker","Translate pinch and release into persistent strokes","Optionally send microphone clips for transcription","Generate study notes from the transcript and export them"],
+    metrics: ["Local webcam processing","Optional lecture transcription"],
+    role: "Education prototype",
+    stack: ["Python","MediaPipe","React","Google Speech-to-Text","Gemini"],
+    source: "https://github.com/leninathikam/Airsketch",
+    resources: [
+      { title: "Gesture and recording guide", format: "Guide", url: "https://github.com/leninathikam/Airsketch/blob/360ee09306ea0da575bf35a2b01a0f9b58d1b7aa/README.md" },
+      { title: "Gesture and session regression tests", format: "Tests", url: "https://github.com/leninathikam/Airsketch/blob/360ee09306ea0da575bf35a2b01a0f9b58d1b7aa/tests/test_regressions.py" },
+    ],
+    featured: true,
+  },
   {
     title: "AI-Powered Digital Twin",
     slug: "ai-digital-twin",
@@ -273,6 +352,14 @@ export const projects: Project[] = [
     featured: false,
   },
 ];
+
+export const projects: Project[] = caseStudies.map((project) => ({
+  ...project,
+  resources: [
+    { title: "Technical report", format: "PDF", url: `/reports/${project.slug}.pdf` },
+    ...project.resources,
+  ],
+}));
 
 export interface SkillCategory {
   title: string;
